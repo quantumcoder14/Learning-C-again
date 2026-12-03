@@ -4,40 +4,37 @@
 
 int main()
 {
-	int c;
-	int whitespace = 0;
-	int count[1000];
+	int c, i = 0;
+	int inword = 0;
+	int count[1000] = {0};
 	int num = 0;
-
-	for(int i = 0; i < 1000; i++)
-		count[i] = 0;
 
 	while((c = getchar()) != EOF)
 	{
-		if((c == ' ' || c == '\t' || c == '\n') && whitespace == 0)
+		if(c == ' ' || c == '\t' || c == '\n')
+			inword = 0;
+
+		else
 		{
-			num++;
-			whitespace = 1;
+			if(!inword)
+			{
+				num++;
+				inword = 1;
+			}
+
+			count[num]++;
 		}
 
-		else if(c != ' ' && c != '\t' && c != '\n')
-		{
-			count[num]++;
-			whitespace = 0;
-		}
 	}
 
-	int i = 0;
-
-	while(count[i] != 0)
+	for(i = 1; i <= num; i++)
 	{
 		for(int j = 0; j < count[i]; j++)
 		{
-			printf("-");
+			putchar('-');
 		}
 
-		printf("\n");
-		i++;
+		putchar('\n');
 	}
 
 	return 0;
