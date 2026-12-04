@@ -1,7 +1,5 @@
 #include <stdio.h>
 
-/* counts numbers, whitespace and regular characters */
-
 int main()
 {
 	int c, i = 0;
