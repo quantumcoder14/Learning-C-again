@@ -32,9 +32,13 @@ int main()
 			len = 0;
 		}
 	}
+	
+	printf("\nmax_len = %d\n", max_len);
 
 	for(int j = 0; j <= max_len; j++)
 		printf("%c", over_n[j]);
+
+	putchar('\n');
 
 	return 0;
 }
