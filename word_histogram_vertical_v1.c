@@ -25,49 +25,41 @@ int main()
 
 	}
 
-	printf("count: \n");
+	printf("\ncount: \n");
 	for(i = 0; i <= num; i++)
 		printf("%d\t", count[i]);
 
 	putchar('\n');
 
 	int j = 0, k =0, temp = 0;
-	int biggest = 0;
+	int largest = -1;
 	int v_count[1000] = {0};
 	
 	for(i = 0; i <= num; i++)
 		v_count[i] = count[i];
 	
-	while(1)
+	while(largest != 0)
 	{
+		largest = 0;
 
 		for(j = 0; j <= num; j++)
 		{
-			if(v_count[j] > biggest)
-			{
-				biggest = v_count[j];
-			}
-
+			if(v_count[j] > largest)
+				largest = v_count[j];
 		}
-
-		if(biggest == 0)
-			break;
 
 		for(k = 0; k <= num; k++)
 		{
-			if(v_count[k] == biggest)
+			if(v_count[k] == largest && largest != 0)
 			{
 				putchar('-');
-				putchar('\t');
 				v_count[k]--;
 			}
-
-			else
-				putchar('\t');
+			
+			putchar('\t');
 		}
 
 		putchar('\n');
-		biggest = 0;
 	}
 
 	return 0;
